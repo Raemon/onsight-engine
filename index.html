@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14171a">
+<title>Onsight Engine · Motion inspector</title>
+<link rel="icon" href="./web/mark.svg">
+<link rel="stylesheet" href="./web/style.css">
+</head>
+<body>
+<header>
+  <img src="./web/mark.svg" width="34" height="34" alt="">
+  <strong>Onsight</strong><span class="brand">Engine</span>
+  <nav><a href="https://github.com/Raemon/onsight-engine/blob/main/README.md">API docs ↗</a><a href="https://github.com/Raemon/onsight-engine">GitHub ↗</a></nav>
+</header>
+<main>
+  <section id="stage" aria-label="Interactive 3D viewer">
+    <div class="floor"></div>
+    <canvas aria-label="Procedural climber. Drag to orbit and scroll to zoom." tabindex="0"></canvas>
+    <div class="caption"><i></i><span id="mode">Rig preview</span></div>
+    <button id="center" title="Reset camera" aria-label="Reset camera"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/><circle cx="10" cy="10" r="3"/></svg></button>
+    <div class="measure"><span id="height"></span></div>
+    <div class="guide" id="guide">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div>
+    <div class="axis" aria-hidden="true"><svg viewBox="0 0 84 73"><g stroke="currentColor" stroke-width="1.4"><path d="M39 42V16m0 26L15 54M39 42l26 12"/><circle cx="39" cy="42" r="2" fill="currentColor"/></g><text x="35" y="12">Y</text><text x="4" y="60">X</text><text x="69" y="60">Z</text></svg></div>
+    <div id="target" hidden></div><div id="end" hidden></div>
+  </section>
+  <aside>
+    <div class="section heading"><h1>Inspector</h1><span class="tag">120 Hz</span></div>
+    <section class="section">
+      <div class="row"><h2 id="motionTitle">Motion</h2><button class="link" id="pause">Pause</button></div>
+      <div class="tabs" id="poses" role="group" aria-label="Preview motion">
+        <button data-speed="0" aria-pressed="true">Idle</button><button data-speed="walkSpeed">Walk</button><button data-speed="runSpeed">Run</button>
+      </div>
+      <div id="play" hidden>
+        <div class="tabs"><button id="start">Play</button><button id="restart">Restart</button><button id="clear">Unload</button></div>
+        <p>WASD to move, mouse to look, Shift to run, Space to jump, C to crouch. Click left or right to grip, Q to release. Esc pauses.</p>
+      </div>
+      <label>Show joints <input type="checkbox" id="bones" role="switch"></label>
+      <label id="edgeRow" hidden>Highlight grips <input type="checkbox" id="edges" role="switch" checked></label>
+    </section>
+    <section class="section stats">
+      <h2 id="dataTitle">Body measurements</h2>
+      <dl id="readings"></dl>
+    </section>
+    <section class="section imports">
+      <div class="row"><h2>Geometry</h2><button class="link" id="paste">Paste JSON</button></div>
+      <button id="drop"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><strong>Open geometry</strong><span>or drop a JSON file here</span></button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <div id="status" role="status">No geometry loaded</div>
+    </section>
+    <div class="section bottom"><a href="https://github.com/Raemon/onsight-engine/blob/main/src/world-spec.d.ts">Type spec ↗</a><a href="https://github.com/Raemon/onsight-engine/blob/main/PHYSICS.md">Physics reference ↗</a></div>
+  </aside>
+</main>
+<dialog><form id="import">
+  <div class="row"><h1>Paste geometry</h1><button type="button" class="link" id="cancel">Close</button></div>
+  <p>Enter a WorldSpec with a spawn point and an array of boxes. Data stays in this tab.</p>
+  <textarea aria-label="Geometry JSON" spellcheck="false" required autofocus></textarea>
+  <div id="error" role="alert"></div>
+  <button id="submit">Validate &amp; load</button>
+</form></dialog>
+<script type="module" src="./web/app.js"></script>
+</body>
+</html>
