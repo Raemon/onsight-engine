@@ -26,7 +26,15 @@ try {
   await input.fill('{}')
   await button('Validate & load').click()
   await page.getByRole('alert').waitFor()
-  await input.fill(JSON.stringify({spawn:{x:0,y:0,z:0},boxes:[],killY:-1}))
+  const spawn = {x:0,y:0,z:0}
+  const contact = {min:[-.5,-.1,-.5],max:[.5,0,.5],faces:4}
+  await input.fill(JSON.stringify({spawn,boxes:[contact]}))
+  await button('Validate & load').click()
+  await check('Geometry preview')
+  await page.getByRole('switch',{name:'Highlight grips'}).uncheck()
+  await button('Unload').click()
+  await button('Paste JSON').click()
+  await input.fill(JSON.stringify({spawn,boxes:[],killY:-1}))
   await button('Validate & load').click()
   await check('Geometry preview')
   await button('Play').click()

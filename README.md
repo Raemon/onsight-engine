@@ -34,11 +34,9 @@ The local inspector runs at [127.0.0.1:4147](http://127.0.0.1:4147/). It require
 Import the core directly in Node or a browser. The core has no DOM or rendering dependency.
 
 ```js
-import { Simulation, validate } from './src/index.js'
+import { Simulation } from './src/index.js'
 
 export function start(spec) {
-  const report = validate(spec)
-  if (!report.ok) throw new Error(report.errors.join('\n'))
   return new Simulation(spec)
 }
 ```
@@ -58,3 +56,7 @@ Geometry validation checks structure, spawn clearance and collision indexing. Re
 Tests use isolated contact measurements. `npm run reference` regenerates the physics reference and tuning declarations. The test suite checks both for drift.
 
 The viewer uses a local copy of Three.js r164 under its [MIT license](vendor/THREE-LICENSE.txt).
+
+## Publishing
+
+GitHub Pages serves the root of `gh-pages`. Push changes to `main` to test the simulation, declarations and local browser inspector. Publish a tested commit with `git push origin main:gh-pages`. The Pages branch runs the browser checks against the public URL after the inspector files match.
